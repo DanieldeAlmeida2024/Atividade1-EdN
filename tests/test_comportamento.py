@@ -24,6 +24,15 @@ def executar(nome, entrada=""):
 
 
 class TestesComportamento(unittest.TestCase):
+    def test_volume_preserva_unidades_e_rejeita_dimensao_negativa(self):
+        from calculadoraDeDimensao import calcular_volume
+
+        self.assertEqual(12, calcular_volume(1.5, 2, 4))
+        self.assertEqual(0, calcular_volume(2, 3, 0))
+        for invalido in (-1, True, float("nan"), float("inf")):
+            with self.subTest(valor=invalido), self.assertRaises(ValueError):
+                calcular_volume(1, invalido, 1)
+
     def test_saudacao(self):
         self.assertEqual(executar("saudacao.py"), "Hello World!")
 
